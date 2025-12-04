@@ -1,4 +1,4 @@
-FROM rust:1.82.0 as cargo-build
+FROM rust:1.91.0 as cargo-build
 
 WORKDIR /usr/src/onetun
 COPY Cargo.toml Cargo.toml
@@ -14,7 +14,7 @@ RUN rm -f target/x86_64-unknown-linux-musl/release/deps/myapp*
 COPY . .
 RUN cargo build --release
 
-FROM debian:11-slim
+FROM debian:trixie-slim
 RUN apt-get update \
     && apt-get install dumb-init -y \
     && rm -rf /var/lib/apt/lists/*
